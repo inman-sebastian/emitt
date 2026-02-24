@@ -1,0 +1,36 @@
+{
+    "name": "emitt",
+    "version": "0.1.0",
+    "description": "A lightweight, zero-dependency event emitter for JavaScript",
+    "type": "module",
+    "main": "index.js",
+    "types": "index.d.ts",
+    "module": "index.mjs",
+    "files": [
+        "dist"
+    ],
+    "author": {
+        "name": "Sebastian Inman",
+        "email": "hello@sebastiancodes.com",
+        "url": "https://sebastiancodes.com"
+    },
+    "scripts": {
+        "build:esm": "esbuild src/index.ts --bundle --minify --format=esm --outfile=dist/index.mjs",
+        "build:cjs": "esbuild src/index.ts --bundle --minify --format=cjs --outfile=dist/index.js",
+        "build:dts": "tsc --emitDeclarationOnly --outDir dist",
+        "build": "npm run build:esm && npm run build:cjs && npm run build:dts",
+        "lint": "eslint src --ext .ts",
+        "lint:fix": "eslint src --ext .ts --fix",
+        "format": "prettier --write src"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/bun": "^1.3.9",
+        "esbuild": "^0.27.3",
+        "eslint": "^10.0.2",
+        "eslint-config-prettier": "^10.1.8",
+        "prettier": "^3.8.1",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.56.1"
+    }
+}
